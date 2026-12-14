@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5-Minute Conversation Blueprint</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#12100e; color:#faf7f2; }
+  .wrap { max-width:920px; margin:0 auto; padding:24px 16px 64px; }
+  .banner { display:none; background:#2a241f; padding:12px; text-align:center; }
+  img { width:100%; border-radius:14px; }
+  .card { background:#1c1814; border-radius:16px; padding:16px; margin:14px 0; }
+  a.cta { background:#e7b08a; color:#2a160c; font-weight:800; text-decoration:none; padding:12px 14px; border-radius:10px; }
+  input { width:100%; margin-top:4px; padding:8px; background:#100e0c; color:#fff; border:1px solid #3a322b; border-radius:8px; }
+  label { color:#d6c7b8; display:block; margin-bottom:8px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; } td, th { border:1px solid #3a322b; padding:8px; text-align:left; }
+</style>
+</head>
+<body>
+<div class="banner" id="b"></div>
+<div class="wrap">
+  <h1>One specific detail. One follow-up. Then stop talking.</h1>
+  <p>An offline practice app for adults who freeze in small talk. It does not teach pickup lines and it does not promise a date.</p>
+  <img src="criativos/capa-hero-16x9.jpg" alt="Two adults talking over coffee" />
+  <p><a class="cta" href="#oferta">See what is in the $39</a> <a href="index.html">60-second check</a></p>
+  <div class="card">
+    <h2>Live line</h2>
+    <label>A real detail<input id="d" value="the book on the table"></label>
+    <p id="out"></p>
+  </div>
+  <img src="criativos/antes-depois-16x9.jpg" alt="Sitting alone, then a conversation" />
+  <div class="card">
+    <table>
+      <tr><th></th><th>Line lists</th><th>This app</th></tr>
+      <tr><td>Opener</td><td>Memorized and reusable on anyone</td><td>Built from a detail you type</td></tr>
+      <tr><td>Next minute</td><td>Often missing</td><td>One follow-up about their words</td></tr>
+      <tr><td>Dating promise</td><td>Common</td><td>We do not make one</td></tr>
+    </table>
+  </div>
+  <div class="card" id="oferta">
+    <h2>$39 once</h2>
+    <p>Opener builder, threading drill, 60-second pause, 21-day rep log, follow-up text, JSON backup.</p>
+    <h3>Optional shortcut — $17</h3>
+    <p>100 openers and follow-up texts tied to settings, still without body compliments or pressure. The main app already practices the skill.</p>
+    <p><a class="cta" href="#ethics">Checkout is not published</a></p>
+  </div>
+  <div class="card" id="ethics">
+    <h2>Ceiling</h2>
+    <p>Communication practice for healthy adults. Not therapy. Not a guarantee of dates, chemistry, or replies. 7-day refund on the platform when the product is listed. No fake reviews.</p>
+  </div>
+</div>
+<script>
+function calc() {
+  const d = document.getElementById("d").value.trim() || "a real detail";
+  document.getElementById("out").textContent = "I noticed " + d + ". How did you end up with that? Then stop.";
+}
+document.getElementById("d").oninput = calc;
+calc();
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (!q.get("perfil")) return;
+  const b = document.getElementById("b");
+  b.style.display = "block";
+  b.textContent = "Check: " + q.get("perfil") + " · index " + (q.get("score") || "-") + "/100.";
+})();
+</script>
+</body>
+</html>

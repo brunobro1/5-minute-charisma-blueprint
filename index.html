@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>60-second conversation check</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#12100e; color:#faf7f2; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 16px; }
+  .card { background:#1c1814; border-radius:16px; padding:18px; }
+  button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; background:#100e0c; color:#fff; border:1px solid #3a322b; border-radius:10px; }
+  a { display:inline-block; margin-top:8px; background:#e7b08a; color:#2a160c; font-weight:800; text-decoration:none; padding:12px 14px; border-radius:10px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="box"></div></div>
+<script>
+const NEXT = "oferta.html";
+const Q = [
+  ["What do you reach for when a silence hits?", [["A line I memorized", "line", 18], ["A compliment about their looks", "line", 14], ["A detail they chose", "ok", 0]]],
+  ["After they answer, you usually...", [["Ask what do you do", "thread", 12], ["Tell my own story right away", "thread", 14], ["Ask about the thing they just said", "ok", 0]]],
+  ["Before an event, you...", [["Walk in already rehearsing a line", "pause", 12], ["Skip it if I feel awkward", "pause", 10], ["Take one quiet minute", "ok", 0]]],
+  ["A follow-up text from you is...", [["A stack of questions", "text", 14], ["Something I copy from a thread", "text", 10], ["One shared topic, and an easy out", "ok", 0]]],
+  ["If they do not reply, you...", [["Send two more lines", "text", 12], ["Assume you failed as a person", "pause", 8], ["Leave the thread", "ok", 0]]],
+  ["The part that freezes you most is...", [["The first sentence", "line", 8], ["Keeping it going", "thread", 8], ["Writing afterward", "text", 8]]]
+];
+let step = 0, score = 0;
+const hits = { line: 0, thread: 0, pause: 0, text: 0 };
+function draw() {
+  const box = document.getElementById("box");
+  if (step >= Q.length) {
+    let g = "line", best = -1;
+    Object.keys(hits).forEach(function (k) { if (hits[k] > best) { best = hits[k]; g = k; } });
+    const nome = { line: "Canned opener", thread: "No follow-up", pause: "No pause before the room", text: "Heavy follow-up text" }[g];
+    box.innerHTML = "<h1>" + nome + "</h1><p>Index " + Math.min(96, Math.max(8, score)) + "/100. Higher means more script and less listening. The next page is a practice tool, not a dating promise.</p><a href='" + NEXT + "?perfil=" + encodeURIComponent(nome) + "&score=" + score + "&gargalo=" + g + "'>See the offer</a>";
+    return;
+  }
+  box.innerHTML = "<h2>" + Q[step][0] + "</h2>";
+  Q[step][1].forEach(function (o) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o[0];
+    b.onclick = function () { score += o[2]; if (o[1] !== "ok") hits[o[1]] += o[2]; step += 1; draw(); };
+    box.appendChild(b);
+  });
+}
+draw();
+</script>
+</body>
+</html>
